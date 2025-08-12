@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>📋 To-Do List</h1>
+
+    <form class="todo-form" method="POST" action="/add">
+        <input type="text" name="title" placeholder="Tambah tugas..." required>
+        <select name="category" required>
+            <option value="Pribadi">Pribadi</option>
+            <option value="Umum">Umum</option>
+        </select>
+        <button type="submit">Tambah</button>
+    </form>
+
+    <a href="/reset" class="reset-btn" onclick="return confirm('Yakin reset semua data?')">🔄 Reset Semua</a>
+
+    <div class="todo-section">
+        <h2>🏠 Pribadi</h2>
+        <ul>
+            {% for task in pribadi %}
+            <li>
+                <span>{{ task[1] }}</span>
+                <div class="actions">
+                    <a href="/edit/{{ task[0] }}" class="edit-btn">✏️ Edit</a>
+                    <a href="/delete/{{ task[0] }}" class="delete-btn" onclick="return confirm('Hapus?')">🗑️ Hapus</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="todo-section">
+        <h2>🌍 Umum</h2>
+        <ul>
+            {% for task in umum %}
+            <li>
+                <span>{{ task[1] }}</span>
+                <div class="actions">
+                    <a href="/edit/{{ task[0] }}" class="edit-btn">✏️ Edit</a>
+                    <a href="/delete/{{ task[0] }}" class="delete-btn" onclick="return confirm('Hapus?')">🗑️ Hapus</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+</body>
+</html>
+
+<h2>Daftar Tugas</h2>
+
+<form method="GET" action="/">
+    <input type="text" name="q" placeholder="Cari tugas..." value="{{ search_query }}">
+    <button type="submit">Cari</button>
+</form>
+
+<ul>
+{% for task in tasks %}
+    <li>
+        {{ task['task'] }} - {{ task['status'] }}
+        {% if task['status'] != 'selesai' %}
+            <a href="{{ url_for('selesai_task', task_id=task['id']) }}">Selesai</a>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>

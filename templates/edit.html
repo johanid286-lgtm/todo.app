@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit To-Do</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>✏️ Edit Tugas</h1>
+    <form class="todo-form" method="POST">
+        <input type="text" name="title" value="{{ task[1] }}" required>
+        <select name="category" required>
+            <option value="Pribadi" {% if task[2] == 'Pribadi' %}selected{% endif %}>Pribadi</option>
+            <option value="Umum" {% if task[2] == 'Umum' %}selected{% endif %}>Umum</option>
+        </select>
+        <button type="submit">Simpan</button>
+    </form>
+    <a href="/" class="back-btn">⬅ Kembali</a>
+</div>
+</body>
+</html>

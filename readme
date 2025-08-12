@@ -1,0 +1,19 @@
+# 📝 To-Do List Web App (Flask)
+
+Aplikasi web sederhana untuk mengelola daftar tugas (To-Do List) berbasis Python Flask dengan fitur:
+- ➕ Tambah Tugas
+- ✏️ Edit Tugas
+- ❌ Hapus Tugas
+- 📂 Kategori Tugas
+- 🔒 Mode Pribadi (private task)
+- ♻️ Reset Database
+
+---
+
+## 📦 Persiapan
+
+### 1. Install Python & Pip
+Pastikan Python 3 dan pip sudah terpasang di sistem Anda.
+```bash
+python3 --version
+pip3 --version
